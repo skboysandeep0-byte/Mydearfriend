@@ -1,89 +1,221 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Holi Fireworks | MY DEAR DEAR FRIEND</title>
+<title>🎂 Happy Birthday NIMIT BHAI | 10 July 🎂</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
 
 body{
 overflow:hidden;
-font-family:sans-serif;
-
-/* JNV logo background */
-background:
-linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
-url("https://upload.wikimedia.org/wikipedia/en/8/82/Jawahar_Navodaya_Vidyalaya_logo.png");
-
-background-size:contain;
-background-position:center;
-background-repeat:no-repeat;
-background-attachment:fixed;
+font-family:'Poppins',sans-serif;
+height:100vh;
+background:linear-gradient(
+135deg,
+#0f172a 0%,
+#1e1b4b 25%,
+#312e81 55%,
+#7c3aed 100%
+);
 }
 
-/* Holi glowing blobs */
+/* Stars */
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(white 1px, transparent 1px);
+background-size:40px 40px;
+opacity:.4;
+animation:twinkle 4s infinite alternate;
+z-index:-3;
+}
+
+@keyframes twinkle{
+from{opacity:.2;}
+to{opacity:.8;}
+}
+
+/* Glow blobs */
 .bg-glow{
 position:absolute;
-width:400px;
-height:400px;
+width:450px;
+height:450px;
 border-radius:50%;
 filter:blur(120px);
-opacity:0.6;
+opacity:.55;
 animation:float 8s ease-in-out infinite alternate;
 z-index:-2;
 }
 
-.glow1{background:#ff0080; top:10%; left:15%;}
-.glow2{background:#00ffff; bottom:10%; right:10%; animation-delay:3s;}
-.glow3{background:#ffff00; top:60%; left:45%; animation-delay:6s;}
+.glow1{
+background:#ff4d6d;
+top:0;
+left:5%;
+}
+
+.glow2{
+background:#4cc9f0;
+bottom:0;
+right:5%;
+animation-delay:2s;
+}
+
+.glow3{
+background:#ffd60a;
+top:50%;
+left:40%;
+animation-delay:4s;
+}
 
 @keyframes float{
-from{transform:translateY(-30px) scale(1);}
-to{transform:translateY(40px) scale(1.2);}
+from{
+transform:translateY(-20px) scale(1);
+}
+to{
+transform:translateY(40px) scale(1.2);
+}
+}
+
+/* Heading */
+.hero{
+position:absolute;
+top:7%;
+width:100%;
+text-align:center;
+font-size:3rem;
+font-weight:900;
+background:linear-gradient(
+90deg,
+#FFD700,
+#FF4D6D,
+#4CC9F0
+);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+text-shadow:0 0 30px rgba(255,255,255,.5);
+z-index:2;
+}
+
+.hero span{
+display:block;
+font-size:1.2rem;
+margin-top:10px;
+color:white;
+-webkit-text-fill-color:white;
+}
+
+/* Message Box */
+.message{
+position:absolute;
+bottom:7%;
+left:50%;
+transform:translateX(-50%);
+width:85%;
+max-width:900px;
+padding:18px;
+border-radius:25px;
+background:rgba(255,255,255,.1);
+backdrop-filter:blur(10px);
+color:white;
+font-size:1.15rem;
+text-align:center;
+box-shadow:0 0 25px rgba(255,255,255,.25);
+z-index:2;
+}
+
+/* Balloons */
+.balloon{
+position:absolute;
+width:70px;
+height:90px;
+border-radius:50%;
+animation:floatUp 12s linear infinite;
+}
+
+.balloon::after{
+content:"";
+position:absolute;
+width:2px;
+height:80px;
+background:white;
+left:50%;
+top:90px;
+}
+
+.red{
+background:linear-gradient(#ff4d6d,#ff006e);
+left:10%;
+}
+
+.blue{
+background:linear-gradient(#4cc9f0,#4361ee);
+left:50%;
+animation-delay:3s;
+}
+
+.yellow{
+background:linear-gradient(#ffd60a,#ff9f1c);
+left:80%;
+animation-delay:6s;
+}
+
+@keyframes floatUp{
+from{
+bottom:-150px;
+transform:translateX(0);
+}
+to{
+bottom:120%;
+transform:translateX(50px);
+}
 }
 
 canvas{
 position:fixed;
 top:0;
 left:0;
-z-index:1;
-}
-
-.hero{
-position:absolute;
-top:10%;
-width:100%;
-text-align:center;
-color:white;
-font-size:2rem;
-text-shadow:0 0 40px white;
 }
 </style>
 </head>
 
 <body>
 
+<div class="stars"></div>
+
 <div class="bg-glow glow1"></div>
 <div class="bg-glow glow2"></div>
 <div class="bg-glow glow3"></div>
 
-<canvas id="canvas"></canvas>
-
 <div class="hero">
-🎨 Happy Holi 🎨
+🎂 HAPPY BIRTHDAY NIMIT BHAI 🎂
+<span>10 July</span>
 </div>
 
-<audio id="boom">
-<source src="https://assets.mixkit.co/sfx/preview/mixkit-deep-explosion-with-reverb-275.wav">
-</audio>
+<div class="message">
+💫 Life has no rewind and no undo button. <br>
+Live every moment with purpose, confidence, and joy. <br>
+Dream big, work hard, and never stop believing in yourself. <br><br>
+🎂 Happy Birthday NIMIT BHAI 🎂 <br>
+🚀 Your best chapter is yet to come!
+</div>
+
+<div class="balloon red"></div>
+<div class="balloon blue"></div>
+<div class="balloon yellow"></div>
+
+<canvas id="canvas"></canvas>
 
 <script>
-
 const canvas=document.getElementById("canvas");
 const ctx=canvas.getContext("2d");
-const sound=document.getElementById("boom");
 
 canvas.width=window.innerWidth;
 canvas.height=window.innerHeight;
@@ -102,17 +234,16 @@ const gravity=0.05;
 const friction=0.99;
 
 const colors=[
-"#ff1744",
-"#ff9100",
-"#ffff00",
-"#00ff6a",
-"#00e5ff",
-"#ff00ff",
-"#7c4dff"
+"#FFD700",
+"#FF4D6D",
+"#4CC9F0",
+"#7209B7",
+"#06D6A0",
+"#FF9F1C",
+"#FFFFFF"
 ];
 
 class Particle{
-
 constructor(x,y){
 this.x=x;
 this.y=y;
@@ -146,35 +277,44 @@ this.draw();
 
 draw(){
 
-let color=colors[Math.floor(Math.random()*colors.length)];
+const color=colors[Math.floor(Math.random()*colors.length)];
 
 ctx.shadowColor=color;
-ctx.shadowBlur=20;
-
+ctx.shadowBlur=25;
 ctx.fillStyle=color;
 
 ctx.beginPath();
 ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
 ctx.fill();
 }
-
 }
 
 function generateText(){
 
 textPoints=[];
+
 ctx.clearRect(0,0,canvas.width,canvas.height);
 
-const text="MY DEAR DEAR FRIEND";
+const text="NIMIT BHAI";
 
-const fontSize=Math.min(canvas.width/12,100);
+const fontSize=Math.min(canvas.width/9,120);
 
 ctx.fillStyle="white";
 ctx.textAlign="center";
 ctx.font="bold "+fontSize+"px Arial";
-ctx.fillText(text,canvas.width/2,canvas.height/2);
 
-const data=ctx.getImageData(0,0,canvas.width,canvas.height);
+ctx.fillText(
+text,
+canvas.width/2,
+canvas.height/2
+);
+
+const data=ctx.getImageData(
+0,
+0,
+canvas.width,
+canvas.height
+);
 
 for(let y=0;y<canvas.height;y+=6){
 for(let x=0;x<canvas.width;x+=6){
@@ -184,16 +324,25 @@ const i=(y*canvas.width+x)*4;
 if(data.data[i+3]>128){
 textPoints.push({x,y});
 }
-
 }
 }
 
-ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.clearRect(
+0,
+0,
+canvas.width,
+canvas.height
+);
 
 particles=[];
 
 textPoints.forEach(()=>{
-particles.push(new Particle(canvas.width/2,canvas.height/3));
+particles.push(
+new Particle(
+canvas.width/2,
+canvas.height/3
+)
+);
 });
 
 particles.forEach((p,i)=>{
@@ -202,18 +351,21 @@ p.targetX=textPoints[i].x;
 p.targetY=textPoints[i].y;
 }
 });
-
 }
 
 function animate(){
 
 requestAnimationFrame(animate);
 
-ctx.fillStyle="rgba(0,0,0,0.25)";
-ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="rgba(0,0,0,0.18)";
+ctx.fillRect(
+0,
+0,
+canvas.width,
+canvas.height
+);
 
 particles.forEach(p=>p.update());
-
 }
 
 generateText();
@@ -224,22 +376,17 @@ function trigger(){
 phase="explode";
 
 particles.forEach(p=>{
-p.vx=(Math.random()-0.5)*16;
-p.vy=(Math.random()-0.5)*16;
+p.vx=(Math.random()-0.5)*18;
+p.vy=(Math.random()-0.5)*18;
 });
-
-sound.currentTime=0;
-sound.play();
 
 setTimeout(()=>{
 phase="form";
 },2000);
-
 }
 
 setTimeout(trigger,1000);
 setInterval(trigger,9000);
-
 </script>
 
 </body>
